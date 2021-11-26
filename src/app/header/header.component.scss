@@ -1,0 +1,10 @@
+.mobile-logo {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .mobile-logo {
+    display: flex;
+    justify-content: center;
+  }
+}

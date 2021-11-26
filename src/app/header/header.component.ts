@@ -19,7 +19,7 @@ export class HeaderComponent implements OnInit {
 
   toggleHeaderMenu(event:any) {
     event.preventDefault();
-    // document.querySelector('body').classList.toggle('az-header-menu-show');
+    document.querySelector('body')!.classList.toggle('az-header-menu-show');
   }
 
 }

@@ -39,3 +39,13 @@
 .card-dashboard-pageviews > .news-content{
   overflow-y: auto;
 }
+
+.search-align {
+  float: right;
+}
+
+@media (max-width: 991px) {
+  .search-align {
+    float: none;
+  } 
+}
