@@ -4,7 +4,6 @@
   background-color: #fff;
   border-top: 1px solid $gray-300;
   margin-top: auto;
-  display: none;
 
   @include media-breakpoint-up(lg) { display: block; }
 

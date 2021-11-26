@@ -20,16 +20,24 @@
             </div>
         </div>
     </h4>
-    <div class="container-fluid" *ngFor="let obj of newsObj.value">
-        <div class="row py-2">
-            <div class="com-logo {{obj.class}}"></div>
-            <div class="col">
-                <div class="col-12">
-                    <a [href]="obj.url" target="_blank">{{obj.title}}</a>
+
+    <perfect-scrollbar class="news-content">
+        <div class="container-fluid" *ngFor="let obj of newsObj.value">
+            <div class="row py-2">
+                <div class="com-logo {{obj.class}}"></div>
+                <div class="col">
+                    <div class="col-12">
+                        <a [href]="obj.url" target="_blank">{{obj.title}}</a>
+                    </div>
+                    <div class="col-12">
+                        <span>Source: {{obj.news_source}}</span> 
+                        <span> | </span> 
+                        <span class="text-muted">{{obj.published_at}}</span>
+                    </div>
+                    
                 </div>
-                <div class="col-12">Source: {{obj.news_source}}</div>
-                <div class="col-12 text-muted">{{obj.published_at}}</div>
             </div>
         </div>
-    </div>
+    </perfect-scrollbar>
+
 </div>

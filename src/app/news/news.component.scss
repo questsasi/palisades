@@ -32,3 +32,10 @@
   align-items: center;
   justify-content: center;
 }
+
+.card-dashboard-pageviews {
+  height: 340px;
+}
+.card-dashboard-pageviews > .news-content{
+  overflow-y: auto;
+}
