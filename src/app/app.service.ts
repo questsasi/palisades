@@ -27,8 +27,8 @@ export class AppService {
     }
 
     getNews(): Observable<any> {
-        // https://7nkbilgcsl.execute-api.us-west-2.amazonaws.com/Test_newsfeed_api/newsfeed?time=24
-        return this.httpClient.get<any>('https://7nkbilgcsl.execute-api.us-west-2.amazonaws.com/Test_newsfeed_api/newsfeed?time=24')
+        let url = 'https://7nkbilgcsl.execute-api.us-west-2.amazonaws.com/Test_newsfeed_api/newsfeed?time=24';
+        return this.httpClient.get<any>(url)
             .pipe(
                 retry(0),
                 //   catchError(s)

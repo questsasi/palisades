@@ -7,7 +7,7 @@
                 <span *ngIf="newsObj.count">({{newsObj.count}})</span>
             </div>
         </div>
-        <div class="float-right">
+        <div class="float-right" *ngIf="newsStatus == 'success'">
             <div class="input-group md-form form-sm form-2 pl-0">
                 <input class="form-control my-0 py-1 amber-border" type="text" placeholder="Search" aria-label="Search"
                     [ngModel]="searchText" (ngModelChange)="onSearchChange($event)"
@@ -21,20 +21,27 @@
         </div>
     </h4>
 
-    <perfect-scrollbar class="news-content">
+    <div *ngIf="newsStatus == 'loading'" class="text-center">
+        <img src="assets/images/Market_Movers.gif" style="width: 200px;">
+    </div>
+    <div *ngIf="newsStatus == 'error'" class="text-center">
+        <img src="assets/images/Market_Movers_1.png" style="width: 200px;">
+        <div>Sit tight, Our team is working to fix the issue.</div>
+    </div>
+    <perfect-scrollbar class="news-content" *ngIf="newsStatus == 'success'">
         <div class="container-fluid" *ngFor="let obj of newsObj.value">
             <div class="row py-2">
                 <div class="com-logo {{obj.class}}"></div>
-                <div class="col">
+                <div class="col pl-0">
                     <div class="col-12">
                         <a [href]="obj.url" target="_blank">{{obj.title}}</a>
                     </div>
-                    <div class="col-12">
-                        <span>Source: {{obj.news_source}}</span> 
-                        <span> | </span> 
-                        <span class="text-muted">{{obj.published_at}}</span>
+                    <div class="col-12 text-muted">
+                        <span>{{obj.news_source}}</span>
+                        <span class="px-1"> | </span> 
+                        <span class="">{{obj.published_at}}</span>
                     </div>
-                    
+
                 </div>
             </div>
         </div>
