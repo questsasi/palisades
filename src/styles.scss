@@ -1,1 +1,208 @@
 /* You can add global styles to this file, and also import other style files */
+/*
+* Azia v1.0.0 (https://www.bootstrapdash.com/demo/azia/v1.0/)
+* Copyright 2019 BootstrapDash
+* Licensed under BootstrapDash License
+*
+*
+* ------ Table Of Contents -------
+*
+*   1. FONTS IMPORT
+*   2. BOOTSTRAP FRAMEWORK
+*   3. BOOTSTRAP OVERRIDES
+*      3.1  Accordion
+*      3.2  Alerts
+*      3.3  Badge
+*      3.4  Breadcrumb
+*      3.5  Buttons
+*      3.6  Cards
+*      3.7  Carousel
+*      3.8  Dropdown
+*      3.9  Forms
+*      3.10 Grid
+*      3.11 Input Group
+*      3.12 Modal
+*      3.13 Nav
+*      3.14 Pagination
+*      3.15 Popover
+*      3.16 Progress
+*      3.17 Table
+*      3.18 Toast
+*      3.19 Tooltip
+*   4. CUSTOM ELEMENT STYLES
+*      4.1  Accordion
+*      4.2  Buttons
+*      4.3  Charts
+*      4.4  Forms
+*      4.5  Image
+*      4.6  List
+*      4.7  Modal
+*      4.8  Nav
+*   5. CUSTOM VENDOR STYLES
+*      5.1  DataTables
+*      5.2  DatePicker
+*      5.3  DateTimePicker
+*      5.4  jQuery Steps
+*      5.5  jQVMap
+*      5.6  Morris
+*      5.7  Parsley
+*      5.8  Quill
+*      5.9  RangSlider
+*      5.10 Scrollbar
+*      5.11 Select2
+*      5.12 Spectrum
+*   6. PAGE LAYOUT STYLES
+*      6.1  Content
+*      6.2  Footer
+*      6.3  Global
+*      6.4  Header
+*      6.5  Iconbar
+*      6.6  Navbar
+*      6.7  Navbar Variant
+*      6.8  Sidebar
+*   7. TEMPLATE STYLES
+*      7.1  Demo
+*      7.2  Calendar
+*      7.3  Chat
+*      7.4  Contacts
+*      7.5  Invoice
+*      7.6  Mail
+*      7.7  Profile
+*      7.8  Signin
+*      7.9  Signup
+*      7.10 Error
+*   8. DASHBOARD STYLES
+*      8.1  Dashboard One
+*      8.2  Dashboard Two
+*      8.3  Dashboard Three
+*      8.4  Dashboard Four
+*      8.5  Dashboard Five
+*      8.6  Dashboard Six
+*      8.7  Dashboard Seven
+*      8.8  Dashboard Eight
+*      8.9  Dashboard Nine
+*      8.10 Dashboard Ten
+*   9. UTILITIES/HELPER CLASSES
+*      9.1  Background
+*      9.2  Border
+*      9.3  Height
+*      9.4  Margin
+*      9.5  Misc
+*      9.6  Padding
+*      9.7  Position
+*      9.8  Typography
+*      9.9  Width
+*
+*/
+
+
+/* ############### FONTS IMPORT ############### */
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800');
+@import url('https://fonts.googleapis.com/css?family=Raleway:400,500,600,700,800');
+// @import "~typicons.font/src/font/typicons.css";
+// @import "~ionicons/dist/css/ionicons.css"; 
+// @import "~@fortawesome/fontawesome-free/css/all.min.css";
+// @import "~flag-icon-css/css/flag-icon.min.css";
+// @import "~@ng-select/ng-select/themes/default.theme.css";
+// @import "~@ng-select/ng-select/themes/material.theme.css";
+
+
+
+
+// Bootstrap variable overrides
+@import "./assets/scss/bootstrap/variables";
+@import "./assets/scss/bootstrap/mixins";
+
+/* ############### BOOTSTRAP FRAMEWORK ############### */
+@import "~bootstrap/scss/bootstrap";
+
+/* ############### Compass Mixins ############### */
+// @import "~compass-mixins/lib/compass";
+// @import "~compass-mixins/lib/animate";
+
+// Custom variables and mixins
+@import "./assets/scss/custom/variables";
+@import "./assets/scss/custom/mixins";
+
+/* ########## BOOTSTRAP OVERRIDES ########## */
+@import "./assets/scss/bootstrap/_accordion";
+@import "./assets/scss/bootstrap/_alerts";
+@import "./assets/scss/bootstrap/_badge";
+@import "./assets/scss/bootstrap/_breadcrumb";
+@import "./assets/scss/bootstrap/_buttons";
+@import "./assets/scss/bootstrap/_cards";
+@import "./assets/scss/bootstrap/_dropdown";
+@import "./assets/scss/bootstrap/_forms";
+@import "./assets/scss/bootstrap/_grid";
+@import "./assets/scss/bootstrap/_input-group";
+@import "./assets/scss/bootstrap/_nav";
+@import "./assets/scss/bootstrap/_pagination";
+@import "./assets/scss/bootstrap/_popover";
+@import "./assets/scss/bootstrap/_progress";
+@import "./assets/scss/bootstrap/_table";
+
+/* ############### CUSTOM ELEMENT STYLES ############### */
+@import "./assets/scss/custom/_buttons";
+@import "./assets/scss/custom/_charts";
+@import "./assets/scss/custom/_forms";
+@import "./assets/scss/custom/_image";
+@import "./assets/scss/custom/_list";
+@import "./assets/scss/custom/_nav";
+
+/* ############### CUSTOM VENDOR STYLES ############### */
+@import "./assets/scss/lib/_select2";
+@import "./assets/scss/lib/_spectrum";
+
+/* ############### PAGE LAYOUT STYLES ############### */
+@import "./assets/scss/layout/_content";
+@import "./assets/scss/layout/_footer";
+@import "./assets/scss/layout/_global";
+@import "./assets/scss/layout/_header";
+@import "./assets/scss/layout/_iconbar";
+@import "./assets/scss/layout/_navbar";
+@import "./assets/scss/layout/_navbar-variant";
+@import "./assets/scss/layout/_sidebar";
+
+/* ############### TEMPLATE STYLES ############### */
+@import "./assets/scss/template/_demo";
+
+@import "./assets/scss/template/_calendar";
+@import "./assets/scss/template/_chat";
+@import "./assets/scss/template/_contacts";
+@import "./assets/scss/template/_invoice";
+@import "./assets/scss/template/_mail";
+@import "./assets/scss/template/_mail-two";
+@import "./assets/scss/template/_profile";
+@import "./assets/scss/template/_signin";
+@import "./assets/scss/template/_signup";
+@import "./assets/scss/template/_error";
+
+/* ############### DASHBOARD STYLES ############### */
+@import "./assets/scss/template/_dashboard-one";
+@import "./assets/scss/template/_dashboard-two";
+@import "./assets/scss/template/_dashboard-three";
+@import "./assets/scss/template/_dashboard-four";
+@import "./assets/scss/template/_dashboard-five";
+@import "./assets/scss/template/_dashboard-six";
+@import "./assets/scss/template/_dashboard-seven";
+@import "./assets/scss/template/_dashboard-eight";
+@import "./assets/scss/template/_dashboard-nine";
+@import "./assets/scss/template/_dashboard-ten";
+
+/* ############### UTILITIES/HELPER CLASSES ############### */
+@import "./assets/scss/util/_background";
+@import "./assets/scss/util/_border";
+@import "./assets/scss/util/_height";
+@import "./assets/scss/util/_margin";
+@import "./assets/scss/util/_misc";
+@import "./assets/scss/util/_padding";
+@import "./assets/scss/util/_position";
+@import "./assets/scss/util/_typography";
+@import "./assets/scss/util/_width";
+
+/* ############### PLUGIN STYLES ############### */
+// @import "~morris.js/morris.css";
+// @import "~datatables.net-dt/css/jquery.dataTables.css";
+// @import '~@fullcalendar/core/main.css';
+// @import '~perfect-scrollbar/css/perfect-scrollbar.css'; 

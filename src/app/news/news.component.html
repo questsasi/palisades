@@ -1,0 +1,35 @@
+<div class="card card-dashboard-pageviews">
+    <h4 class="card-title pb-3">
+        <div class="float-left">
+            <i class="far fa-newspaper fa-2x pr-2"></i>
+            <div style="display: inline-block;vertical-align: super;">
+                Latest News
+                <span *ngIf="newsObj.count">({{newsObj.count}})</span>
+            </div>
+        </div>
+        <div class="float-right">
+            <div class="input-group md-form form-sm form-2 pl-0">
+                <input class="form-control my-0 py-1 amber-border" type="text" placeholder="Search" aria-label="Search"
+                    [ngModel]="searchText" (ngModelChange)="onSearchChange($event)"
+                    placeholder="Search by news or stock here.." style="width: 250px;">
+                <div class="input-group-append">
+                    <span class="input-group-text amber lighten-3" id="basic-text1">
+                        <i class="fas fa-search text-grey" aria-hidden="true"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </h4>
+    <div class="container-fluid" *ngFor="let obj of newsObj.value">
+        <div class="row py-2">
+            <div class="com-logo {{obj.class}}"></div>
+            <div class="col">
+                <div class="col-12">
+                    <a [href]="obj.url" target="_blank">{{obj.title}}</a>
+                </div>
+                <div class="col-12">Source: {{obj.news_source}}</div>
+                <div class="col-12 text-muted">{{obj.published_at}}</div>
+            </div>
+        </div>
+    </div>
+</div>
