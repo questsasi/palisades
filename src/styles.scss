@@ -95,20 +95,16 @@
 *
 */
 
-
 /* ############### FONTS IMPORT ############### */
-@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900');
-@import url('https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800');
-@import url('https://fonts.googleapis.com/css?family=Raleway:400,500,600,700,800');
+@import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900");
+@import url("https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800");
+@import url("https://fonts.googleapis.com/css?family=Raleway:400,500,600,700,800");
 // @import "~typicons.font/src/font/typicons.css";
-// @import "~ionicons/dist/css/ionicons.css"; 
+// @import "~ionicons/dist/css/ionicons.css";
 // @import "~@fortawesome/fontawesome-free/css/all.min.css";
 // @import "~flag-icon-css/css/flag-icon.min.css";
 // @import "~@ng-select/ng-select/themes/default.theme.css";
 // @import "~@ng-select/ng-select/themes/material.theme.css";
-
-
-
 
 // Bootstrap variable overrides
 @import "./assets/scss/bootstrap/variables";
@@ -205,4 +201,31 @@
 // @import "~morris.js/morris.css";
 // @import "~datatables.net-dt/css/jquery.dataTables.css";
 // @import '~@fullcalendar/core/main.css';
-// @import '~perfect-scrollbar/css/perfect-scrollbar.css'; 
+// @import '~perfect-scrollbar/css/perfect-scrollbar.css';
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ebebeb;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  background: #6d6d6d;
+}
