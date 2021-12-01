@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import { Router, NavigationStart } from '@angular/router';
 
 @Component({
@@ -12,7 +13,13 @@ export class AppComponent implements OnInit {
   showHeader:boolean = true;
   showFooter:boolean = true;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private meta: Meta, private title: Title) {
+    this.meta.addTags([
+      { name: 'description', content: 'Stock market latest news headlines from multiple source and analysis in India' },
+      { name: 'keywords', content: 'Market news, Market analysis, Stock news, Stock analysis, Stock Current News, Stock latest news' }
+    ]);
+    this.title.setTitle("Market Mowers - Market news and analysis");
+
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     router.events.forEach((event) => { 
       if(event instanceof NavigationStart) {
