@@ -1,4 +1,4 @@
-<div class="card card-dashboard-pageviews">
+<div class="card card-dashboard-pageviews p-0">
     <h4 class="card-title pb-3">
         <div class="float-left">
             <i class="far fa-newspaper fa-2x pr-2"></i>
@@ -20,6 +20,15 @@
             </div>
         </div>
     </h4>
+    <div class="container chip-parent mb-4" *ngIf="newsStatus == 'success'">
+        <mat-chip-list class="div-wrapper">
+            <mat-chip [selected]="selectedFilter == '' ? true : false" (click)="onTagFilter('')">All</mat-chip>
+            <mat-chip color="primary" *ngFor="let obj of newsObj.trending"
+                [selected]="selectedFilter == obj.tag ? true : false" (click)="onTagFilter(obj)">
+                {{obj.tag}} ({{obj.count}})
+            </mat-chip>
+        </mat-chip-list>
+    </div>
 
     <div *ngIf="newsStatus == 'loading'" class="text-center">
         <img src="assets/images/Market_Movers.gif" style="width: 200px;">
@@ -28,7 +37,7 @@
         <img src="assets/images/Market_Movers_1.png" style="width: 200px;">
         <div>Sit tight, Our team is working to fix the issue.</div>
     </div>
-    <perfect-scrollbar class="news-content" *ngIf="newsStatus == 'success'">
+    <div class="news-content" *ngIf="newsStatus == 'success'">
         <div class="container-fluid" *ngFor="let obj of newsObj.value">
             <div class="row py-2">
                 <div class="com-logo {{obj.class}}"></div>
@@ -38,13 +47,13 @@
                     </div>
                     <div class="col-12 text-muted">
                         <span>{{obj.news_source}}</span>
-                        <span class="px-1"> | </span> 
+                        <span class="px-1"> | </span>
                         <span class="">{{obj.published_at}}</span>
                     </div>
 
                 </div>
             </div>
         </div>
-    </perfect-scrollbar>
+    </div>
 
 </div>

@@ -12,6 +12,7 @@ export class NewsComponent implements OnInit {
   newsSource = ['business-standard', 'livemint', 'economictimes', 'moneycontrol', 'cnbctv18'];
   searchText: String = "";
   newsStatus: String = 'loading';
+  selectedFilter: String = "";
 
   constructor(public appService: AppService) { }
 
@@ -69,6 +70,20 @@ export class NewsComponent implements OnInit {
       this.newsObj.value = JSON.parse(JSON.stringify(tempVal));
     }, 100);
     // console.log(this.newsObj.value);
+  }
+
+  onTagFilter(filterObj: any) {
+    let tempVal: any[] = [];
+    if (filterObj == '') {
+      this.selectedFilter = '';
+      tempVal = JSON.parse(JSON.stringify(this.newsObjOriginal.value));
+    } else {
+      this.selectedFilter = filterObj.tag;
+      tempVal = this.newsObjOriginal.value.filter((obj: any) => obj.tags.indexOf(filterObj.tag) != -1);
+    }
+    setTimeout(() => {
+      this.newsObj.value = JSON.parse(JSON.stringify(tempVal));
+    }, 100);
   }
 
 }
