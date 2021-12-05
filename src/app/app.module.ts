@@ -20,6 +20,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatTabsModule} from '@angular/material/tabs';
+import { HighchartsChartModule } from 'highcharts-angular';
+import { StockDetailComponent } from './stock-detail/stock-detail.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +35,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     ContactUsComponent,
     NewsComponent,
     HomeComponent,
-    QuotesComponent
+    QuotesComponent,
+    StockDetailComponent
   ],
   imports: [
     BrowserModule,
@@ -43,7 +46,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     HttpClientModule,
     BrowserAnimationsModule,
     MatChipsModule,
-    MatTabsModule
+    MatTabsModule,
+    HighchartsChartModule
   ],
   providers: [
     AppService    

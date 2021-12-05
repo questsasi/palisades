@@ -20,8 +20,10 @@
 .az-header {
   height: $az-height-header-mobile;
   background-color: #fff;
-  box-shadow: 0 0 30px rgba($gray-900, .08);
-  border-bottom: 1px solid rgba($gray-900, .12);
+  // box-shadow: 0 0 30px rgba($gray-900, .08);
+  // border-bottom: 1px solid rgba($gray-900, .12);
+  box-shadow: 0 0 10px #d7ffdd;
+  border-bottom: 3px solid #019243;
 
   @include media-breakpoint-up(lg) {
     position: relative;

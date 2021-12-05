@@ -1,0 +1,31 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item active text-uppercase" aria-current="page">{{code}}</li>
+    </ol>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div *ngIf="stockStatus == 'loading'" class="text-center col">
+            <img src="assets/images/Market_Movers.gif" style="width: 200px;">
+        </div>
+        <div *ngIf="stockStatus == 'error'" class="text-center col">
+            <img src="assets/images/Market_Movers_1.png" style="width: 200px;">
+            <div>Sit tight, Our team is working to fix the issue.</div>
+        </div>
+        <div class="col" *ngIf="stockStatus == 'success'" >
+            <h1 class="mt-2 mb-5">
+                <strong>
+                    <span class="text-uppercase">{{code}}</span> 
+                    Chart
+                </strong>
+            </h1>
+            <div>
+                <!-- class="d-flex justify-content-center" -->
+                <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions"  class="d-flex justify-content-center">
+                </highcharts-chart>
+            </div>
+        </div>
+    </div>
+</div>

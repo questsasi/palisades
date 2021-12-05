@@ -10,30 +10,38 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 // }
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 
 export class AppService {
 
-    // REST API
-    endpoint = 'http://localhost:3000';
+  // REST API
+  endpoint = 'http://localhost:3000';
 
-    constructor(private httpClient: HttpClient) { }
+  constructor(private httpClient: HttpClient) { }
 
-    httpHeader = {
-        headers: new HttpHeaders({
-            'Content-Type': 'application/json'
-        })
-    }
+  httpHeader = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json'
+    })
+  }
 
-    getNews(): Observable<any> {
-        let url = 'https://7nkbilgcsl.execute-api.us-west-2.amazonaws.com/Test_newsfeed_api/newsfeed?time=24';
-        return this.httpClient.get<any>(url)
-            .pipe(
-                retry(0),
-                //   catchError(s)
-            )
-    }
+  getNews(): Observable<any> {
+    let url = 'https://7nkbilgcsl.execute-api.us-west-2.amazonaws.com/Test_newsfeed_api/newsfeed?time=24';
+    return this.httpClient.get<any>(url)
+      .pipe(
+        retry(0),
+        //   catchError(s)
+      )
+  }
 
+  getStockGraph(symbol: string): Observable<any> {
+    let url = 'https://inv5j7es55.execute-api.us-west-2.amazonaws.com/default/api_market_data_charts?symbol=' + symbol;
+    return this.httpClient.get<any>(url)
+      .pipe(
+        retry(0),
+        //   catchError(s)
+      )
+  }
 
 }
