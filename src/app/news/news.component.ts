@@ -56,6 +56,7 @@ export class NewsComponent implements OnInit {
   }
 
   onSearchChange(event: any) {
+    this.selectedFilter = '';
 
     if (event.length == 0) {
       this.newsObj.value = JSON.parse(JSON.stringify(this.newsObjOriginal.value));
@@ -84,6 +85,7 @@ export class NewsComponent implements OnInit {
     setTimeout(() => {
       this.newsObj.value = JSON.parse(JSON.stringify(tempVal));
     }, 100);
+    this.searchText = '';
   }
 
 }
