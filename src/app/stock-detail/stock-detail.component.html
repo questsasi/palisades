@@ -43,13 +43,15 @@
           Data not available
         </div>
         <div *ngIf="stockObj.news_flag_data.data.length > 0">
-          <ng-container *ngFor="let obj of stockObj.news_flag_data.data">
-            <div class="row">
-              <i class="fa fa-bullhorn pr-2" arial-hidden="true"></i>
-              <span>{{obj.title}}</span>
+          <div class="d-flex align-items-start" *ngFor="let obj of stockObj.news_flag_data.data">
+            <div class="d-inline-block mr-3">
+              <i class="fa fa-2x fa-bullhorn pr-2" arial-hidden="true"></i>
             </div>
-            <div class="row text-muted pl-3 pb-3">{{obj.x | date :'medium' }}</div>
-          </ng-container>
+            <div class="d-inline-block">
+              <div>{{obj.title}}</div>
+              <div class="text-muted pb-3">{{obj.x | date :'medium' }}</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

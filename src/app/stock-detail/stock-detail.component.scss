@@ -1,1 +1,13 @@
-chart {display: block;}
+chart {
+  display: block;
+}
+
+.fa-bullhorn {
+  color: #ffffff !important;
+  text-align: center;
+  background: radial-gradient(circle at 50% 50%, #019243, #049643, #0b9f42, #17a842, #25af44, #32b347, #37b449);
+  padding: 8px;
+  border-radius: 30px;
+  height: 35px;
+  width: 35px;
+}
