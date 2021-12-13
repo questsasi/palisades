@@ -25,7 +25,12 @@ export class StockDetailComponent implements OnInit {
   chartOptions: Options = {};
   updateFlag: Boolean = false;
 
-  constructor(private route: ActivatedRoute, public appService: AppService) { }
+  constructor(private route: ActivatedRoute, public appService: AppService) {
+    this.route.paramMap.subscribe(params => {
+      //fetch your new parameters here, on which you are switching the routes and call ngOnInit()
+      this.ngOnInit();
+     });
+   }
 
   ngOnInit(): void {
     this.code = this.route.snapshot.paramMap.get('code')!;
