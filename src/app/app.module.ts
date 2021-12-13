@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -22,6 +22,11 @@ import {MatChipsModule} from '@angular/material/chips';
 import {MatTabsModule} from '@angular/material/tabs';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { StockDetailComponent } from './stock-detail/stock-detail.component';
+import { StockSearchComponent } from './stock-search/stock-search.component';
+import { StocksPickedComponent } from './stocks-picked/stocks-picked.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
   declarations: [
@@ -36,17 +41,23 @@ import { StockDetailComponent } from './stock-detail/stock-detail.component';
     NewsComponent,
     HomeComponent,
     QuotesComponent,
-    StockDetailComponent
+    StockDetailComponent,
+    StockSearchComponent,
+    StocksPickedComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
+    ReactiveFormsModule,
     CommonModule,
     HttpClientModule,
     BrowserAnimationsModule,
     MatChipsModule,
+    MatInputModule,
     MatTabsModule,
+    MatFormFieldModule,
+    MatAutocompleteModule,
     HighchartsChartModule
   ],
   providers: [
