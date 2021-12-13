@@ -25,6 +25,7 @@ export class StockDetailComponent implements OnInit {
   chartOptions: Options = {};
   updateFlag: Boolean = false;
 
+
   constructor(private route: ActivatedRoute, public appService: AppService) {
     this.route.paramMap.subscribe(params => {
       //fetch your new parameters here, on which you are switching the routes and call ngOnInit()
@@ -48,14 +49,17 @@ export class StockDetailComponent implements OnInit {
   }
 
   setChartOptions() {
-    // let x = this.stockObj.news_flag_data.data.forEach((obj: any, i: any) => {
-    //   // console.log();
-    //   // obj[i].x = obj[i].x + '000';
-    //   // return obj;
-    //   obj.x = 1637785580000; // parseInt(obj.x + '000');
-    // })
-    // console.log(this.stockObj.news_flag_data.data);
-
+    
+    this.stockObj.news_flag_data.data.forEach((obj: any, i: any) => {
+      obj.text = obj.title;
+      obj.title =  'N';
+    });
+    
+    Highcharts.setOptions({
+      lang: {
+        thousandsSep: ','
+      }
+    });
     this.chartOptions = {
       chart: {
         events: {
@@ -132,36 +136,38 @@ export class StockDetailComponent implements OnInit {
         selected: 3
       },
       series: [
-      // {
-      //   type: 'flags',
-      //   name: 'Flags on series',
-      //   data: this.stockObj.news_flag_data.data,
-      //   onSeries: 'dataseries',
-      //   shape: 'squarepin'
-      // }, 
-      {
-        name: this.code.toUpperCase(),
-        type: 'area',
-        showInLegend: false,
-        data: this.stockObj.ticker_data["1y"],
-        gapSize: 5,
-        tooltip: {
-          valueDecimals: 2
-        },
-        fillColor: {
-          linearGradient: {
-            x1: 0,
-            y1: 0,
-            x2: 0,
-            y2: 1
+        {
+          name: this.code.toUpperCase(),
+          type: 'area',
+          showInLegend: false,
+          data: this.stockObj.ticker_data["1y"],
+          gapSize: 5,
+          tooltip: {
+            valueDecimals: 2
           },
-          stops: [
-            [0, "#f4f5f8"],
-            [1, "#bfedff"]
-          ]
+          fillColor: {
+            linearGradient: {
+              x1: 0,
+              y1: 0,
+              x2: 0,
+              y2: 1
+            },
+            stops: [
+              [0, "#f4f5f8"],
+              [1, "#bfedff"]
+            ]
+          },
+          threshold: null
         },
-        threshold: null
-      }]
+        {
+          type: 'flags',
+          name: 'News',
+          onSeries: 'dataseries',
+          shape: 'squarepin',
+          width: 16,
+          data: this.stockObj.news_flag_data.data
+        } 
+      ]
     };
 
     this.stockStatus = 'success';
