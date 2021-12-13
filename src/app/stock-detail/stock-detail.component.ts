@@ -43,11 +43,23 @@ export class StockDetailComponent implements OnInit {
   }
 
   setChartOptions() {
+    // let x = this.stockObj.news_flag_data.data.forEach((obj: any, i: any) => {
+    //   // console.log();
+    //   // obj[i].x = obj[i].x + '000';
+    //   // return obj;
+    //   obj.x = 1637785580000; // parseInt(obj.x + '000');
+    // })
+    // console.log(this.stockObj.news_flag_data.data);
+
     this.chartOptions = {
       chart: {
-        // height: 400,
-        width: 1100
-        // margin: 0
+        events: {
+          load: function () {
+            setTimeout(() => {
+              this.reflow();
+            });
+          }
+        }
       },
       title: {
         text: ''
@@ -56,16 +68,7 @@ export class StockDetailComponent implements OnInit {
         enabled: false
       },
       xAxis: {
-        type: 'datetime',
-        // minPadding: 0,
-        // maxPadding: 0,
-        // labels: {
-        //   format: '{value:%d-%b-%y}'
-        // },
-        scrollbar: {
-          // enabled: true
-        },
-        // opposite: false
+        type: 'datetime'
       },
       yAxis: {
         title: {
@@ -85,17 +88,17 @@ export class StockDetailComponent implements OnInit {
         },
         allButtonsEnabled: true,
         buttons: [
+          // {
+          //   type: 'day',
+          //   count: 1,
+          //   text: '1 D',
+          //   dataGrouping: {
+          //     forced: true,
+          //     units: [['day', [1]]]
+          //   }
+          // },
           {
-            type: "month",
-            count: 3,
-            text: "1 D",
-            dataGrouping: {
-              forced: true,
-              units: [["day", [1]]]
-            }
-          },
-          {
-            type: "year",
+            type: "week",
             count: 1,
             text: "1 W",
             dataGrouping: {
@@ -104,50 +107,37 @@ export class StockDetailComponent implements OnInit {
             }
           },
           {
-            type: "all",
+            type: "month",
+            count: 1,
             text: "1 M",
+            dataGrouping: {
+              forced: true,
+              units: [["day", [1]]]
+            }
+          },
+          {
+            type: "all",
+            text: "1 Y",
             dataGrouping: {
               forced: true,
               units: [["month", [1]]]
             }
           }
         ],
-        selected: 2
+        selected: 3
       },
-
-      // tooltip: {
-      //   backgroundColor: '#ffffff',
-      //   borderColor: '#ffffff',
-      //   dateTimeLabelFormats: {
-      //     minute: '',
-      //     second: '',
-      //     millisecond: '',
-      //   },
-      //   followPointer: false,
-      //   headerFormat: '<span style="font-size: 10px">{point.key}</span><br/>',
-      //   pointFormat: `
-      //   <div class="chartComponent-tooltip">
-      //     <span class="chartComponent-tooltipColor" style="background:{series.color}"></span><span class="chartComponent-tooltipName">
-      //       {series.name}
-      //     </span>
-      //     <br />
-      //     <span class="chartComponent-tooltipValue">{point.change}</span>
-      //   </div>`,
-      //   changeDecimals: 2,
-      //   valueDecimals: 6,
-      //   useHTML: true,
-      // },
-
-      series: [{
+      series: [
+      // {
+      //   type: 'flags',
+      //   name: 'Flags on series',
+      //   data: this.stockObj.news_flag_data.data,
+      //   onSeries: 'dataseries',
+      //   shape: 'squarepin'
+      // }, 
+      {
         name: this.code.toUpperCase(),
         type: 'area',
         showInLegend: false,
-        // marker: {
-        //   enabled: true, // auto
-        //   radius: 3,
-        //   lineWidth: 1,
-        //   lineColor: "#FFFFFF"
-        // },
         data: this.stockObj.ticker_data["1y"],
         gapSize: 5,
         tooltip: {
@@ -161,7 +151,7 @@ export class StockDetailComponent implements OnInit {
             y2: 1
           },
           stops: [
-            [0, "#a4d0fb"],
+            [0, "#f4f5f8"],
             [1, "#bfedff"]
           ]
         },

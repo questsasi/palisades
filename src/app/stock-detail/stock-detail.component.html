@@ -1,31 +1,53 @@
 <nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
-        <li class="breadcrumb-item active text-uppercase" aria-current="page">{{code}}</li>
-    </ol>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="breadcrumb-item active text-uppercase" aria-current="page">{{code}}</li>
+  </ol>
 </nav>
 
 <div class="container">
-    <div class="row">
-        <div *ngIf="stockStatus == 'loading'" class="text-center col">
-            <img src="assets/images/Market_Movers.gif" style="width: 200px;">
-        </div>
-        <div *ngIf="stockStatus == 'error'" class="text-center col">
-            <img src="assets/images/Market_Movers_1.png" style="width: 200px;">
-            <div>Sit tight, Our team is working to fix the issue.</div>
-        </div>
-        <div class="col" *ngIf="stockStatus == 'success'" >
-            <h1 class="mt-2 mb-5">
-                <strong>
-                    <span class="text-uppercase">{{code}}</span> 
-                    Chart
-                </strong>
-            </h1>
-            <div>
-                <!-- class="d-flex justify-content-center" -->
-                <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions"  class="d-flex justify-content-center">
-                </highcharts-chart>
-            </div>
-        </div>
+  <div class="row">
+    <div *ngIf="stockStatus == 'loading'" class="text-center col">
+      <img src="assets/images/Market_Movers.gif" style="width: 200px;">
     </div>
+    <div *ngIf="stockStatus == 'error'" class="text-center col">
+      <img src="assets/images/Market_Movers_1.png" style="width: 200px;">
+      <div>Sit tight, Our team is working to fix the issue.</div>
+    </div>
+    <div class="col" *ngIf="stockStatus == 'success'">
+      <h1 class="mt-2 mb-5 border-bottom">
+        <strong>
+          <span class="text-uppercase">{{code}}</span>
+          Chart
+        </strong>
+      </h1>
+      <div>
+        <!-- class="d-flex justify-content-center" -->
+        <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions" class="d-flex justify-content-center">
+        </highcharts-chart>
+      </div>
+
+      <h1 class="my-4 border-bottom">
+        <strong>
+          <span class="text-uppercase">{{code}}</span>
+          News
+        </strong>
+        <span class="text-secondary">in last 3 months</span>
+      </h1>
+      <div class="container">
+        <div *ngIf="stockObj.news_flag_data.data.length == 0">
+          Data not available
+        </div>
+        <div *ngIf="stockObj.news_flag_data.data.length > 0">
+          <ng-container *ngFor="let obj of stockObj.news_flag_data.data">
+            <div class="row">
+              <i class="fa fa-bullhorn pr-2" arial-hidden="true"></i>
+              <span>{{obj.title}}</span>
+            </div>
+            <div class="row text-muted pl-3 pb-3">{{obj.x | date :'medium' }}</div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
