@@ -422,9 +422,12 @@
 
 .card-dashboard-pageviews {
   border-color: $gray-300;
-  border-radius: 0;
   padding: 20px;
   margin-top: 15px;
+  border-radius: 7px;
+  box-shadow: 5px 5px 5px 0px rgba(181,181,181,0.75);
+  -webkit-box-shadow: 5px 5px 5px 0px rgba(181,181,181,0.75);
+  -moz-box-shadow: 5px 5px 5px 0px rgba(181,181,181,0.75);
   
   .card-header {
     background-color: transparent;

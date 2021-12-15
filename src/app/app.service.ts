@@ -44,4 +44,13 @@ export class AppService {
       )
   }
 
+  getIndex(): Observable<any> {
+    let url = 'https://j46inoymgc.execute-api.us-west-2.amazonaws.com/default/api_market_data_indices';
+    return this.httpClient.get<any>(url)
+      .pipe(
+        retry(0),
+        //   catchError(s)
+      )
+  }
+
 }

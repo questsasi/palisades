@@ -1,0 +1,81 @@
+.business-standard {
+  content: url("../../../assets/logo/business-standard.png");
+}
+.livemint {
+  content: url("../../../assets/logo/livemint.svg");
+}
+.economictimes {
+  content: url("../../../assets/logo/economictimes.jpg");
+}
+.moneycontrol {
+  content: url("../../../assets/logo/moneycontrol.jpg");
+}
+.cnbctv18 {
+  content: url("../../../assets/logo/cnbctv18.jpg");
+}
+.unknown-source::after {
+  font-family: "Font Awesome 5 Free";
+  content: "\f059";
+  color: #777;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 40px;
+}
+
+.com-logo {
+  padding: 5px;
+  background: #f5f5f5;
+  border-radius: 45px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-dashboard-pageviews {
+  height: 600px;
+}
+.card-dashboard-pageviews > .news-content {
+  overflow-y: auto;
+  padding-left: 10px;
+}
+
+.search-align {
+  float: right;
+}
+
+.card-dashboard-pageviews .card-title {
+  padding: 5px 10px;
+}
+
+// .chip-parent {
+//   background: #3b4863;
+//   padding: 5px;
+// }
+
+@media (max-width: 991px) {
+  .search-align {
+    float: none;
+  }
+}
+
+
+::ng-deep .mat-chip-list-wrapper {
+  width: 100%;
+  white-space: nowrap;
+  overflow-x: scroll;
+  display: block !important;
+}
+::ng-deep .mat-chip {
+  display: inline-block !important;
+  float: none !important;
+  font-size: 12px;
+  min-height: 25px;
+  padding: 5px 7px;
+}
+
+::ng-deep .mat-standard-chip {
+  padding: 4px 12px;
+  min-height: 27px;
+}

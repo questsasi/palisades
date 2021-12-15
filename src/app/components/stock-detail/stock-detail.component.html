@@ -1,0 +1,64 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+    <li class="breadcrumb-item active text-uppercase" aria-current="page">{{code}}</li>
+  </ol>
+</nav>
+<div class="container">
+  <div class="row">
+    <app-stock-search class="col-md-3 offset-md-9 pr-0"></app-stock-search>
+  </div>
+</div>
+<div class="container">
+  <div class="row">
+    <div *ngIf="stockStatus == 'loading'" class="text-center col">
+      <img src="assets/images/Market_Movers.gif" style="width: 200px;">
+    </div>
+    <div *ngIf="stockStatus == 'error'" class="text-center col">
+      <img src="assets/images/Market_Movers_1.png" style="width: 200px;">
+      <div>Sit tight, Our team is working to fix the issue.</div>
+    </div>
+    <div class="col p-0" *ngIf="stockStatus == 'success'">
+      <div class="card card-dashboard-pageviews p-0">
+        <h1 class="p-3">
+          <strong>
+            <span class="text-uppercase">{{code}}</span>
+            Chart
+          </strong>
+          <div class="underline-heading"></div>
+        </h1>
+        <div>
+          <!-- class="d-flex justify-content-center" -->
+          <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions" class="d-flex justify-content-center">
+          </highcharts-chart>
+        </div>
+      </div>
+      <div class="card card-dashboard-pageviews p-0">
+        <h1 class="p-3">
+          <strong>
+            <span class="text-uppercase">{{code}}</span>
+            News
+          </strong>
+          <span class="text-secondary">in last 3 months</span>
+          <div class="underline-heading"></div>
+        </h1>
+        <div class="container">
+          <div *ngIf="stockObj.news_flag_data.data.length == 0">
+            Data not available
+          </div>
+          <div *ngIf="stockObj.news_flag_data.data.length > 0">
+            <div class="d-flex align-items-start" *ngFor="let obj of stockObj.news_flag_data.data">
+              <div class="d-inline-block mr-3">
+                <i class="fa fa-2x fa-bullhorn pr-2" arial-hidden="true"></i>
+              </div>
+              <div class="d-inline-block">
+                <div>{{obj.text}}</div>
+                <div class="text-muted pb-3">{{obj.x | date :'medium' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

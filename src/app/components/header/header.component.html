@@ -1,0 +1,36 @@
+<div class="az-header">
+  <div class="container">
+    <div class="az-header-left">
+      <a routerLink="/" class="az-logo">
+        <span></span>
+        <img src="assets/images/down.png" style="width: 90px;">
+        <img src="assets/images/Market_Movers_text.png" style="width:115px;">
+      </a>
+      <a href="#" id="azMenuShow" (click)="toggleHeaderMenu($event)"
+        class="az-header-menu-icon d-lg-none"><span></span></a>
+    </div>
+    <!-- az-header-left -->
+
+    <div class="az-header-menu">
+      <div class="az-header-menu-header">
+        <a routerLink="/" class="az-logo">
+          <img src="assets/images/down.png" style="width: 60px;">
+          <img src="assets/images/Market_Movers_text.png" style="width:90px;">
+        </a>
+        <a href="#" (click)="toggleHeaderMenu($event)" class="close">&times;</a>
+      </div>
+      <!-- <app-stock-search class="pt-1"></app-stock-search> -->
+
+    </div>
+    <!-- az-header-menu -->
+
+    <div class="container mobile-logo">
+      <a routerLink="/" class="az-logo">
+        <img src="assets/images/down.png" style="width: 60px;">
+        <img src="assets/images/Market_Movers_text.png" style="width:90px;">
+      </a>
+      <!-- <app-stock-search class="mt-3"></app-stock-search> -->
+    </div>
+  </div><!-- container -->
+</div><!-- az-header -->
+<app-stock-index></app-stock-index>

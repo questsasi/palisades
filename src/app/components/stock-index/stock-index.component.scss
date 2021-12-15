@@ -1,0 +1,30 @@
+.index-wrapper {
+  background: #1c273c;
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 5px;
+  border-radius: 5px;
+  padding: 4px;
+  color: #fff;
+  font-size: 11px;
+  min-height: 25px;
+}
+
+@media (max-width: 991px) {
+  .index-wrapper {
+    font-size: 8px!important;
+  }
+}
+
+.red {
+  color: #fa6b84;
+}
+
+.green {
+  color: #90ef90;
+}
+
+.center-content {
+  display: flex;
+  align-items: center;
+}

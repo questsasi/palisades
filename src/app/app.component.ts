@@ -10,8 +10,8 @@ import { Router, NavigationStart } from '@angular/router';
 export class AppComponent implements OnInit {
 
   public layoutOption: string = '';
-  showHeader:boolean = true;
-  showFooter:boolean = true;
+  showHeader: boolean = true;
+  showFooter: boolean = true;
 
   constructor(private router: Router, private meta: Meta, private title: Title) {
     this.meta.addTags([
@@ -21,9 +21,9 @@ export class AppComponent implements OnInit {
     this.title.setTitle("Market Mowers - Market news and analysis");
 
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
-    router.events.forEach((event) => { 
-      if(event instanceof NavigationStart) {
-        if((event['url'] == '/general-pages/signin') || (event['url'] == '/general-pages/signup') || (event['url'] == '/general-pages/page-404') ) {
+    router.events.forEach((event) => {
+      if (event instanceof NavigationStart) {
+        if ((event['url'] == '/general-pages/signin') || (event['url'] == '/general-pages/signup') || (event['url'] == '/general-pages/page-404')) {
           this.showHeader = false;
           this.showFooter = false;
         } else {
@@ -31,7 +31,7 @@ export class AppComponent implements OnInit {
           this.showFooter = true;
         }
 
-        if(window.matchMedia('(max-width: 991px)').matches) {
+        if (window.matchMedia('(max-width: 991px)').matches) {
           document.querySelector('body')!.classList.remove('az-header-menu-show');
         }
       }
@@ -44,6 +44,13 @@ export class AppComponent implements OnInit {
     const navbarBackdrop = document.createElement('div');
     navbarBackdrop.classList.add('az-navbar-backdrop');
     document.querySelector('body')!.appendChild(navbarBackdrop);
+  }
+
+  scrollTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
   }
 
 }

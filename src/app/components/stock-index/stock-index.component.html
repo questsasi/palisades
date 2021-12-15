@@ -1,0 +1,12 @@
+<div class="container index-wrapper">
+  <!-- [@anim]="" -->
+  <div *ngFor="let obj of respObj.market_indices_data" class="center-content px-2">
+    <b>{{obj.symbol}}</b>
+    <div [ngClass]="{'red': obj.change_percent < 0, 'green': obj.change_percent >= 0}" class="center-content">
+      <i class="fa fa-2x mx-1" arial-hidden="true"
+        [ngClass]="{'fa-caret-down': obj.change_percent < 0, 'fa-caret-up': obj.change_percent >= 0}"></i>
+      {{obj.abs_change}}
+      ({{obj.change_percent.toFixed(2)}}%)
+    </div>
+  </div>
+</div>

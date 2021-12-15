@@ -1,0 +1,21 @@
+#scrollTopBtn {
+  display: inline-block;
+  background-color: #39b54b;
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  border-radius: 4px;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  transition: background-color 0.3s, opacity 0.5s, visibility 0.5s;
+  z-index: 1000;
+  border: 0px;
+  color: #fff;
+  opacity: 0.3;
+}
+
+#scrollTopBtn:hover {
+  background-color: #39b54b;
+  opacity: 1;
+}
