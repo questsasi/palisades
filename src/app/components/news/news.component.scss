@@ -49,11 +49,6 @@
   padding: 5px 10px;
 }
 
-// .chip-parent {
-//   background: #3b4863;
-//   padding: 5px;
-// }
-
 @media (max-width: 991px) {
   .search-align {
     float: none;
@@ -65,6 +60,7 @@
   white-space: nowrap;
   overflow-x: auto;
   display: block !important;
+  background: #f7f7f7;
 }
 ::ng-deep .mat-chip {
   display: inline-block !important;

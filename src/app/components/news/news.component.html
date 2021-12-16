@@ -21,7 +21,7 @@
       </div>
     </div>
   </h4>
-  <div class="container chip-parent mb-4" *ngIf="newsStatus == 'success'">
+  <div class="container chip-parent" *ngIf="newsStatus == 'success'">
     <mat-chip-list class="div-wrapper">
       <mat-chip [selected]="selectedFilter == '' ? true : false" (click)="onTagFilter('')">All</mat-chip>
       <mat-chip color="primary" *ngFor="let obj of newsObj.trending.slice(0, loadFilterCount)"
