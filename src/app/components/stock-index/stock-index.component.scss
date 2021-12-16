@@ -1,30 +1,55 @@
 .index-wrapper {
-  background: #1c273c;
+  background: #ddd;
   display: flex;
   justify-content: space-evenly;
   margin-top: 5px;
-  border-radius: 5px;
+  border-radius: 3px;
   padding: 4px;
-  color: #fff;
+  color: #323232;
   font-size: 11px;
-  min-height: 25px;
+  min-height: 45px;
+  font-weight: bold;
 }
 
 @media (max-width: 991px) {
   .index-wrapper {
-    font-size: 8px!important;
+    font-size: 7px !important;
+  }
+
+  .center-content-wrapper {
+    font-size: 10px !important;
+    flex-direction: column!important;
+    margin: 1px;
   }
 }
 
 .red {
-  color: #fa6b84;
+  color: #dc3545;
 }
 
 .green {
-  color: #90ef90;
+  color: #3bb001;
 }
 
 .center-content {
+  display: flex;
+  align-items: center;
+}
+
+.center-content-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  font-size: 12px;
+  background: #fdfdfd;
+  border-radius: 5px;
+  align-content: flex-end;
+  box-shadow: 5px 5px 5px 0px rgba(181,181,181,0.75);
+  -webkit-box-shadow: 5px 5px 5px 0px rgba(181,181,181,0.75);
+  -moz-box-shadow: 5px 5px 5px 0px rgba(181,181,181,0.75);
+}
+
+.updown-wrap {
   display: flex;
   align-items: center;
 }
