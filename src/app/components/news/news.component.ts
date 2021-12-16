@@ -13,8 +13,14 @@ export class NewsComponent implements OnInit {
   searchText: String = "";
   newsStatus: String = 'loading';
   selectedFilter: String = "";
+  loadCount: number = 20;
+  loadFilterCount: number = 5;
 
-  constructor(public appService: AppService) { }
+  constructor(public appService: AppService) {
+    if (window.innerWidth < 768) {
+      this.loadFilterCount = 2;
+    } 
+   }
 
   ngOnInit(): void {
     this.newsStatus = 'loading';
@@ -26,8 +32,6 @@ export class NewsComponent implements OnInit {
     }, (err: any) => {
       this.newsStatus = 'error';
     });
-
-
   }
 
   parseNewsData() {
@@ -71,6 +75,8 @@ export class NewsComponent implements OnInit {
       this.newsObj.value = JSON.parse(JSON.stringify(tempVal));
     }, 100);
     // console.log(this.newsObj.value);
+
+    this.loadCount = 50;
   }
 
   onTagFilter(filterObj: any) {
@@ -86,6 +92,16 @@ export class NewsComponent implements OnInit {
       this.newsObj.value = JSON.parse(JSON.stringify(tempVal));
     }, 100);
     this.searchText = '';
+
+    this.loadCount = 50;
+  }
+
+  onLoadMore() {
+    this.loadCount += 50;
+  }
+
+  onShowAllFilter() {
+    this.loadFilterCount = this.newsObj.trending.length;
   }
 
 }
