@@ -11,3 +11,11 @@ chart {
   height: 35px;
   width: 35px;
 }
+
+
+.bg-img {
+  background: url("/assets/news.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 200px;
+}

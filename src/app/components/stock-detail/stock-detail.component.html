@@ -46,7 +46,7 @@
           <div *ngIf="stockObj.news_flag_data.data.length == 0">
             Data not available
           </div>
-          <div *ngIf="stockObj.news_flag_data.data.length > 0">
+          <div *ngIf="stockObj.news_flag_data.data.length > 0" class="bg-img">
             <div class="d-flex align-items-start" *ngFor="let obj of stockObj.news_flag_data.data">
               <div class="d-inline-block mr-3">
                 <i class="fa fa-2x fa-bullhorn pr-2" arial-hidden="true"></i>

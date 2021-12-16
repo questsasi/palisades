@@ -53,6 +53,7 @@ export class StockDetailComponent implements OnInit {
     this.stockObj.news_flag_data.data.forEach((obj: any, i: any) => {
       obj.text = obj.title;
       obj.title =  'N';
+      obj.x = obj.x
     });
     
     Highcharts.setOptions({
@@ -163,8 +164,7 @@ export class StockDetailComponent implements OnInit {
           type: 'flags',
           name: 'News',
           onSeries: 'dataseries',
-          shape: 'squarepin',
-          width: 16,
+          shape: 'circlepin',
           data: this.stockObj.news_flag_data.data
         } 
       ]
