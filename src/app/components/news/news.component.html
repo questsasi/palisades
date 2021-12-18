@@ -41,7 +41,7 @@
     <img src="assets/images/Market_Movers_1.png" style="width: 200px;">
     <div>Sit tight, Our team is working to fix the issue.</div>
   </div>
-  <div class="news-content" *ngIf="newsStatus == 'success'">
+  <div class="news-content mt-2" *ngIf="newsStatus == 'success'">
     <div class="container-fluid" *ngFor="let obj of newsObj.value.slice(0, loadCount)">
       <div class="row py-2">
         <div class="com-logo {{obj.class}}"></div>
