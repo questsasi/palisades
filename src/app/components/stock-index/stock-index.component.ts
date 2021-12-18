@@ -37,16 +37,43 @@ export class StockIndexComponent implements OnInit, OnDestroy {
   }
 
   getIndex() {
-    this.appService.getIndex().subscribe((res: {}) => {
-      this.respObj = res;
+    this.appService.getIndex().subscribe((res: MarketInterface) => {
+      this.respObj = this.praseData(res.market_indices_data);
       this.respStatus = 'success';
     }, (err: any) => {
       this.respStatus = 'error';
     });
   }
 
+  praseData(data: any) {
+    data.map((obj: any) => {
+      let val;
+      switch (obj.symbol) {
+        case "NIFTY BANK":
+          val = "BANK NIFTY";
+          break;
+        case "NIFTY MIDCAP 100":
+          val = "NIFTY MIDCAP";
+          break;
+        case "NIFTY SMLCAP 100":
+          val = "NIFTY SMALLCAP";
+          break;
+        case "NIFTY 50":
+        default:
+          val = obj.symbol;
+      }
+      obj.label = val;
+    })
+    return data;
+  }
+
   ngOnDestroy() {
     clearInterval(this.interValTag);
   }
 
+}
+
+export interface MarketInterface {
+  market_indices_data: [],
+  type: string
 }
