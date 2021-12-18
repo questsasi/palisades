@@ -1,6 +1,6 @@
 <form class="example-form">
-  <mat-form-field class="example-full-width" appearance="outline" fxFlex="20">
-    <mat-label>Stock Search (Ex: ITC)</mat-label>
+  <mat-form-field class="example-full-width" appearance="outline" fxFlex="10">
+    <mat-label>Stock Search...</mat-label>
     <input type="text" placeholder="Pick one" aria-label="Stock Search" matInput [formControl]="myControl"
       [matAutocomplete]="auto">
     <mat-autocomplete #auto="matAutocomplete" (optionSelected)='onStockChange($event.option.value)'>
