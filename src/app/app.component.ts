@@ -12,6 +12,7 @@ export class AppComponent implements OnInit {
   public layoutOption: string = '';
   showHeader: boolean = true;
   showFooter: boolean = true;
+  bodyMinHeight: string;
 
   constructor(private router: Router, private meta: Meta, private title: Title) {
     this.meta.addTags([
@@ -44,6 +45,12 @@ export class AppComponent implements OnInit {
     const navbarBackdrop = document.createElement('div');
     navbarBackdrop.classList.add('az-navbar-backdrop');
     document.querySelector('body')!.appendChild(navbarBackdrop);
+
+
+  }
+
+  getMinHeight() {
+    return  window.innerHeight - 133;
   }
 
   scrollTop() {
