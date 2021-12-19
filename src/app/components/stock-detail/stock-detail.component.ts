@@ -59,6 +59,10 @@ export class StockDetailComponent implements OnInit {
     Highcharts.setOptions({
       lang: {
         thousandsSep: ','
+      },
+      time:{
+        useUTC: false,
+        timezone: 'Asia/Calcutta',
       }
     });
     this.chartOptions = {
@@ -76,6 +80,9 @@ export class StockDetailComponent implements OnInit {
       },
       credits: {
         enabled: false
+      },
+      tooltip: {
+        xDateFormat: "%A, %b %e, %I:%M%p"
       },
       xAxis: {
         type: 'datetime'
@@ -163,6 +170,8 @@ export class StockDetailComponent implements OnInit {
         {
           type: 'flags',
           name: 'News',
+          // stackDistance: 20,
+          // width: 16,
           onSeries: 'dataseries',
           shape: 'circlepin',
           data: this.stockObj.news_flag_data.data
