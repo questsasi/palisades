@@ -6,23 +6,23 @@ import { AppService } from 'src/app/app.service';
   selector: 'app-stock-index',
   templateUrl: './stock-index.component.html',
   styleUrls: ['./stock-index.component.scss'],
-  // animations: [
-  //   trigger('anim', [
-  //     transition('* => void', [
-  //       style({ opacity: '0', transform: 'translateY(0)' }),
-  //       sequence([
-  //         animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(0)' })),
-  //         animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(-120deg)' })),
-  //         animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(-240deg)' })),
-  //         animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(-360deg)' }))
-  //       ])
-  //     ])
-  //   ])
-  // ]
+  animations: [
+    trigger('anim', [
+      transition('* => void', [
+        style({ opacity: '0', transform: 'translateY(0)' }),
+        sequence([
+          animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(0)' })),
+          animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(-120deg)' })),
+          animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(-240deg)' })),
+          animate(".1s ease-in", style({ transform: 'translateZ(-35vw) rotateY(-360deg)' }))
+        ])
+      ])
+    ])
+  ]
 })
 export class StockIndexComponent implements OnInit, OnDestroy {
 
-  respObj: any = {};
+  respObj: any = [];
   respStatus: String = 'loading';
   interValTag: ReturnType<typeof setTimeout>;
 
@@ -49,9 +49,6 @@ export class StockIndexComponent implements OnInit, OnDestroy {
     data.map((obj: any) => {
       let val;
       switch (obj.symbol) {
-        case "NIFTY BANK":
-          val = "BANK NIFTY";
-          break;
         case "NIFTY MIDCAP 100":
           val = "NIFTY MIDCAP";
           break;
@@ -59,6 +56,7 @@ export class StockIndexComponent implements OnInit, OnDestroy {
           val = "NIFTY SMALLCAP";
           break;
         case "NIFTY 50":
+        case "NIFTY BANK":
         default:
           val = obj.symbol;
       }
