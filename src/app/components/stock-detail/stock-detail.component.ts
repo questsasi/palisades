@@ -139,10 +139,10 @@ export class StockDetailComponent implements OnInit {
       series: [
         {
           name: this.code.toUpperCase(),
-          type: 'area',
+          type:'areaspline',
+          id: 'dataseries',
           showInLegend: false,
           data: this.stockObj.ticker_data["1y"],
-          gapSize: 5,
           tooltip: {
             valueDecimals: 2
           },
