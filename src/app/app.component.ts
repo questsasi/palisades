@@ -50,7 +50,7 @@ export class AppComponent implements OnInit {
   }
 
   getMinHeight() {
-    return  window.innerHeight - 133;
+    return  window.innerHeight - 137;
   }
 
   scrollTop() {
