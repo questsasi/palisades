@@ -24,7 +24,7 @@
     "bootstrap": "~4.6.0",
     "font-awesome": "^4.7.0",
     "highcharts": "^9.3.2",
-    "highcharts-angular": "~2.10.0",
+    "highcharts-angular": "~3.0.0",
     "jquery": "^3.6.0",
     "rxjs": "~7.4.0",
     "tslib": "^2.3.0",
