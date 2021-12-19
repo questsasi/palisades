@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AppService } from '../../app.service';
 
 @Component({
@@ -6,15 +6,16 @@ import { AppService } from '../../app.service';
   templateUrl: './news.component.html',
   styleUrls: ['./news.component.scss']
 })
-export class NewsComponent implements OnInit {
-  newsObj: any = {};
-  newsObjOriginal = { value: [] };
+export class NewsComponent implements OnInit, OnDestroy {
+  newsObj: any = { value: [] };
+  newsObjOriginal: any = { value: [] };
   newsSource = ['business-standard', 'livemint', 'economictimes', 'moneycontrol', 'cnbctv18'];
   searchText: String = "";
   newsStatus: String = 'loading';
   selectedFilter: String = "";
   loadCount: number = 20;
   loadFilterCount: number = 5;
+  interValTag: ReturnType<typeof setTimeout>;
 
   constructor(public appService: AppService) {
     if (window.innerWidth < 768) {
@@ -23,6 +24,13 @@ export class NewsComponent implements OnInit {
    }
 
   ngOnInit(): void {
+    this.getNews();
+    this.interValTag = setInterval(() => {
+      this.getNews();
+    }, 5 * 60000);
+  }
+
+  getNews() {
     this.newsStatus = 'loading';
     this.appService.getNews().subscribe((res: {}) => {
       this.newsObj = res;
@@ -102,6 +110,10 @@ export class NewsComponent implements OnInit {
 
   onShowAllFilter() {
     this.loadFilterCount = this.newsObj.trending.length;
+  }
+
+  ngOnDestroy() {
+    clearInterval(this.interValTag);
   }
 
 }
