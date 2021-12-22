@@ -1,8 +1,8 @@
 <div class="container index-wrapper">
   <!-- [@anim]="" -->
   <div *ngFor="let obj of respObj" class="center-content-wrapper">
-    <b class="mr-2">{{obj.label}}</b>
-    <div class="updown-wrap mr-2">
+    <b>{{obj.label}}</b>
+    <div class="updown-wrap">
       {{obj.index_val  | number}}
     </div>
     <div [ngClass]="{'red': obj.change_percent < 0, 'green': obj.change_percent >= 0}" class="center-content">
