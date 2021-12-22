@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Feedback</h2>
+<form [formGroup]="feedbackForm" (ngSubmit)="onPostFeedback()">
+  <mat-dialog-content class="mat-typography">
+    <h5>We would love to hear from you.</h5>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Ideas, Suggestions ...</mat-label>
+      <textarea matInput style="height: 150px;" formControlName="description"></textarea>
+      <mat-error *ngIf="this.feedbackForm.get('description')?.hasError('required')">
+        Feedback cannot be empty
+      </mat-error>
+    </mat-form-field>
+
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Close</button>
+    <button type="submit" mat-button color="primary" mat-dialog-close [disabled]="!feedbackForm.valid">
+      Submit
+    </button>
+  </mat-dialog-actions>
+  
+</form>

@@ -13,4 +13,11 @@ export class FooterComponent implements OnInit {
     this.year = new Date().getFullYear();
   }
 
+  scrollTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }
+
 }

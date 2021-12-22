@@ -19,5 +19,25 @@
   flex-direction: column;
   background-color: #171717;
   color: #ffffff !important;
-  font-size:11px;
+  font-size: 11px;
+}
+
+.to-top {
+  display: flex;
+  padding: 5px;
+  background: #292929;
+  align-items: center;
+  width: 100%;
+  font-size: 12px;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.to-top:hover {
+  background: #232323;
+  color: #0b9f42;
+}
+
+.nav-link:hover {
+  color: #0b9f42;
 }

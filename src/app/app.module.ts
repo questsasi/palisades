@@ -4,11 +4,14 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule, LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { HighchartsChartModule } from 'highcharts-angular';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -28,6 +31,7 @@ import { StockDetailComponent } from './components/stock-detail/stock-detail.com
 import { StockSearchComponent } from './components/stock-search/stock-search.component';
 import { StocksPickedComponent } from './components/stocks-picked/stocks-picked.component';
 import { StockIndexComponent } from './components/stock-index/stock-index.component';
+import { DialogFeedbackComponent, FeedbackComponent } from './components/feedback/feedback.component';
 
 
 @NgModule({
@@ -46,7 +50,9 @@ import { StockIndexComponent } from './components/stock-index/stock-index.compon
     StockDetailComponent,
     StockSearchComponent,
     StocksPickedComponent,
-    StockIndexComponent
+    StockIndexComponent,
+    FeedbackComponent,
+    DialogFeedbackComponent
   ],
   imports: [
     BrowserModule,
@@ -58,7 +64,10 @@ import { StockIndexComponent } from './components/stock-index/stock-index.compon
     BrowserAnimationsModule,
     MatChipsModule,
     MatInputModule,
+    MatButtonModule,
+    MatDialogModule,
     MatTabsModule,
+    MatProgressSpinnerModule,
     MatFormFieldModule,
     MatAutocompleteModule,
     HighchartsChartModule

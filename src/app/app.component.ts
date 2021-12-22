@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router, NavigationStart } from '@angular/router';
 
@@ -13,6 +13,7 @@ export class AppComponent implements OnInit {
   showHeader: boolean = true;
   showFooter: boolean = true;
   bodyMinHeight: string;
+  showScroll: Boolean = false;
 
   constructor(private router: Router, private meta: Meta, private title: Title) {
     this.meta.addTags([
@@ -45,19 +46,17 @@ export class AppComponent implements OnInit {
     const navbarBackdrop = document.createElement('div');
     navbarBackdrop.classList.add('az-navbar-backdrop');
     document.querySelector('body')!.appendChild(navbarBackdrop);
-
-
   }
 
   getMinHeight() {
-    return  window.innerHeight - 137;
+    return window.innerHeight - 137;
   }
 
-  scrollTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+  @HostListener('window:scroll', ['$event'])
+  scrollHandler(event: any) {
+    if (window) {
+      this.showScroll = window.pageYOffset > 300 ? true : false;
+    }
   }
 
 }
