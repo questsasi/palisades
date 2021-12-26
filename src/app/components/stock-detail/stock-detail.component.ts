@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import * as Highcharts from 'highcharts/highstock';
 import { Options } from "highcharts/highstock";
 
@@ -26,7 +26,7 @@ export class StockDetailComponent implements OnInit {
   updateFlag: Boolean = false;
 
 
-  constructor(private route: ActivatedRoute, public appService: AppService) {
+  constructor(private route: ActivatedRoute, public appService: AppService, private router: Router) {
     this.route.paramMap.subscribe(params => {
       //fetch your new parameters here, on which you are switching the routes and call ngOnInit()
       this.ngOnInit();
@@ -40,11 +40,16 @@ export class StockDetailComponent implements OnInit {
 
   fetechData() {
     this.stockStatus = 'loading';
-    this.appService.getStockGraph(this.code).subscribe((res: {}) => {
-      this.stockObj = res;
-      this.setChartOptions();
+    this.appService.getStockGraph(this.code).subscribe((res: any) => {
+      if(res.symbol.length > 0) {
+        this.stockObj = res;
+        this.setChartOptions();
+      } else {
+        this.router.navigate(['/error/404']);
+      }
     }, (err: any) => {
       this.stockStatus = 'error';
+      this.router.navigate(['/error/404']);
     });
   }
 
