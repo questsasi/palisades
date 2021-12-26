@@ -43,7 +43,7 @@ export class AppService {
   }
 
   postFeedback(postData: object): Observable<any> {
-    let url = 'https://sasi.amazonaws.com/default/api_sasi';
+    let url = 'https://a3l8azeogk.execute-api.us-west-2.amazonaws.com/test_postfeedback_api/postfeedback';
     return this.httpClient.post<any>(url, postData);
   }
 

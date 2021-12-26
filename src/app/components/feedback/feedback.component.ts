@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { AppService } from 'src/app/app.service';
 
@@ -30,28 +31,47 @@ export class FeedbackComponent {
 })
 export class DialogFeedbackComponent implements OnInit {
 
-  respStatus = '';
   feedbackForm: FormGroup;
+  durationInSeconds = 5;
 
-  constructor(public appService: AppService, private formBuilder: FormBuilder, private router: Router) { }
+  constructor(public appService: AppService, private formBuilder: FormBuilder, private router: Router, private snackBar: MatSnackBar) { }
 
   ngOnInit() {
     this.feedbackForm = this.formBuilder.group({
       description: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(255)]]
-    })
+    });
   }
 
   onPostFeedback() {
-    this.respStatus = 'loading';
     let postData = {
       "path": this.router.url,
       "feedback": this.feedbackForm.get('description')?.value
     };
-    console.log(postData);
     this.appService.postFeedback(postData).subscribe((res: any) => {
-      this.respStatus = 'success';
+      console.log(res);
+      this.openSnackBar(
+        "Thanks for your valuable feedback!",
+        "Close",
+        {
+          horizontalPosition: 'end',
+          verticalPosition: 'top',
+          duration: 3000
+        });
+
     }, (err: any) => {
-      this.respStatus = 'error';
+      console.log(err);
+      this.openSnackBar(
+        "Feedback not submitted. Please try again after sometime.",
+        "Close",
+        {
+          horizontalPosition: 'end',
+          verticalPosition: 'top',
+          duration: 3000
+        });
     });
+  }
+
+  openSnackBar(message: string, action: string, params: object) {
+    this.snackBar.open(message, action, params);
   }
 }
