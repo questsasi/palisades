@@ -12,6 +12,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HighchartsChartModule } from 'highcharts-angular';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -32,6 +33,7 @@ import { StockSearchComponent } from './components/stock-search/stock-search.com
 import { StocksPickedComponent } from './components/stocks-picked/stocks-picked.component';
 import { StockIndexComponent } from './components/stock-index/stock-index.component';
 import { DialogFeedbackComponent, FeedbackComponent } from './components/feedback/feedback.component';
+import { ErrorComponent } from './components/error/error.component';
 
 
 @NgModule({
@@ -52,7 +54,8 @@ import { DialogFeedbackComponent, FeedbackComponent } from './components/feedbac
     StocksPickedComponent,
     StockIndexComponent,
     FeedbackComponent,
-    DialogFeedbackComponent
+    DialogFeedbackComponent,
+    ErrorComponent
   ],
   imports: [
     BrowserModule,
@@ -70,6 +73,7 @@ import { DialogFeedbackComponent, FeedbackComponent } from './components/feedbac
     MatProgressSpinnerModule,
     MatFormFieldModule,
     MatAutocompleteModule,
+    MatSnackBarModule,
     HighchartsChartModule
   ],
   providers: [
