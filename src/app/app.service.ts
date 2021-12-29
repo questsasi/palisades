@@ -49,8 +49,8 @@ export class AppService {
 
   seoMeta() {
     return [
-      { name: 'description', content: 'Stock market latest news headlines from multiple source and analysis in India' },
-      { name: 'keywords', content: 'Market news, Market analysis, Stock news, Stock analysis, Stock Current News, Stock latest news' }
+      { name: 'description', content: 'Stock latest news headlines from multiple source and analysis in India - Market Mowers' },
+      { name: 'keywords', content: 'Market news, Market analysis, Stock news, Stock analysis, Stock Current News, Stock latest news, Market mowers, Marketmowers' }
     ]
   }
 
