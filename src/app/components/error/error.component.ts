@@ -21,7 +21,7 @@ export class ErrorComponent implements OnInit {
         this.desc = 'You are restricted to view the content';
         break;
       case '404':
-        this.desc = 'The conent you are looking is not found';
+        this.desc = 'The content you are looking is not found';
         break;
       case 'default':
         this.desc = 'Looks like a broken link';

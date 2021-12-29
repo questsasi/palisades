@@ -33,7 +33,7 @@
           </highcharts-chart>
         </div>
       </div>
-      <div class="card card-dashboard-pageviews p-0">
+      <div class="card card-dashboard-pageviews p-0" style="min-height: 175px;">
         <h1 class="p-3">
           <strong>
             <span class="text-uppercase">{{code}}</span>
@@ -52,7 +52,7 @@
                 <i class="fa fa-2x fa-bullhorn pr-2" arial-hidden="true"></i>
               </div>
               <div class="d-inline-block">
-                <div>{{obj.text}}</div>
+                <a [href]="obj.url" target="_blank">{{obj.text}}</a>
                 <div class="text-muted pb-3">{{obj.x | date :'EEEE, MMM d, y, h:mm a' }}</div>
               </div>
             </div>

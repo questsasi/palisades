@@ -29,6 +29,6 @@ export class StockSearchComponent implements OnInit {
   }
 
   onStockChange(stockName: string) {
-    this.router.navigate(['/stock-details/', stockName]);
+    this.router.navigate(['/stock-details/', escape(stockName)]);
   }
 }

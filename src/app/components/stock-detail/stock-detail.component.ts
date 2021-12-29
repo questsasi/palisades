@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as Highcharts from 'highcharts/highstock';
 import { Options } from "highcharts/highstock";
@@ -26,22 +27,27 @@ export class StockDetailComponent implements OnInit {
   updateFlag: Boolean = false;
 
 
-  constructor(private route: ActivatedRoute, public appService: AppService, private router: Router) {
+  constructor(private route: ActivatedRoute, public appService: AppService, private router: Router, private meta: Meta, private title: Title) {
+    this.code = this.route.snapshot.paramMap.get('code')!;
+    let contentText = this.appService.seoMeta().find((obj: any) => obj.name == 'description')?.content;
+    this.meta.updateTag({
+      name: 'description',
+      content: contentText ? (this.code + ' ' + contentText) : ""
+    }, "name='description'");
+    this.title.setTitle(this.code + " Market news and analysis");
     this.route.paramMap.subscribe(params => {
-      //fetch your new parameters here, on which you are switching the routes and call ngOnInit()
       this.ngOnInit();
-     });
-   }
+    });
+  }
 
   ngOnInit(): void {
-    this.code = this.route.snapshot.paramMap.get('code')!;
     this.fetechData();
   }
 
   fetechData() {
     this.stockStatus = 'loading';
     this.appService.getStockGraph(this.code).subscribe((res: any) => {
-      if(res.symbol.length > 0) {
+      if (res.symbol.length > 0) {
         this.stockObj = res;
         this.setChartOptions();
       } else {
@@ -54,18 +60,18 @@ export class StockDetailComponent implements OnInit {
   }
 
   setChartOptions() {
-    
+
     this.stockObj.news_flag_data.data.forEach((obj: any, i: any) => {
       obj.text = obj.title;
-      obj.title =  'N';
+      obj.title = 'N';
       obj.x = obj.x
     });
-    
+
     Highcharts.setOptions({
       lang: {
         thousandsSep: ','
       },
-      time:{
+      time: {
         useUTC: false,
         timezone: 'Asia/Calcutta',
       }
@@ -151,7 +157,7 @@ export class StockDetailComponent implements OnInit {
       series: [
         {
           name: this.code.toUpperCase(),
-          type:'areaspline',
+          type: 'areaspline',
           id: 'dataseries',
           showInLegend: false,
           data: this.stockObj.ticker_data["1y"],
@@ -180,7 +186,7 @@ export class StockDetailComponent implements OnInit {
           onSeries: 'dataseries',
           shape: 'circlepin',
           data: this.stockObj.news_flag_data.data
-        } 
+        }
       ]
     };
 
