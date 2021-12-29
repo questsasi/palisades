@@ -19,6 +19,7 @@ IndicatorZigzag(Highcharts);
 export class StockDetailComponent implements OnInit {
 
   code: string = '';
+  codePrased: string = '';
   isHighcharts = false;
   Highcharts: typeof Highcharts = Highcharts;
   stockObj: any = {};
@@ -29,12 +30,13 @@ export class StockDetailComponent implements OnInit {
 
   constructor(private route: ActivatedRoute, public appService: AppService, private router: Router, private meta: Meta, private title: Title) {
     this.code = this.route.snapshot.paramMap.get('code')!;
+    this.codePrased = unescape(this.code);
     let contentText = this.appService.seoMeta().find((obj: any) => obj.name == 'description')?.content;
     this.meta.updateTag({
       name: 'description',
-      content: contentText ? (this.code + ' ' + contentText) : ""
+      content: contentText ? (this.codePrased + ' ' + contentText) : ""
     }, "name='description'");
-    this.title.setTitle(this.code + " Market news and analysis");
+    this.title.setTitle(this.codePrased + " Market news and analysis");
     this.route.paramMap.subscribe(params => {
       this.ngOnInit();
     });
