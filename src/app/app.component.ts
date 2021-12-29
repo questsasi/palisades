@@ -1,6 +1,7 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router, NavigationStart } from '@angular/router';
+import { AppService } from './app.service';
 
 @Component({
   selector: 'app-root',
@@ -15,12 +16,9 @@ export class AppComponent implements OnInit {
   bodyMinHeight: string;
   showScroll: Boolean = false;
 
-  constructor(private router: Router, private meta: Meta, private title: Title) {
-    this.meta.addTags([
-      { name: 'description', content: 'Stock market latest news headlines from multiple source and analysis in India' },
-      { name: 'keywords', content: 'Market news, Market analysis, Stock news, Stock analysis, Stock Current News, Stock latest news' }
-    ]);
-    this.title.setTitle("Market Mowers - Market news and analysis");
+  constructor(private router: Router, private meta: Meta, private title: Title, private appService: AppService) {
+    this.meta.addTags(this.appService.seoMeta());
+    this.title.setTitle(this.appService.seoMeta() + "Market news and analysis");
 
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     router.events.forEach((event) => {
