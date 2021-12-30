@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { AppService } from 'src/app/app.service';
 
@@ -7,7 +7,7 @@ import { AppService } from 'src/app/app.service';
   templateUrl: './terms-and-conditions.component.html',
   styleUrls: ['./terms-and-conditions.component.scss']
 })
-export class TermsAndConditionsComponent implements OnInit {
+export class TermsAndConditionsComponent {
 
   constructor(private title: Title, private meta: Meta, private appService: AppService) {
     let contentText = this.appService.seoMeta().find((obj: any) => obj.name == 'description')?.content;
@@ -15,11 +15,7 @@ export class TermsAndConditionsComponent implements OnInit {
       name:'description', 
       content: contentText ? contentText + '- Terms and Conditions': ""
     },"name='description'");
-    this.title.setTitle(this.appService.seoMeta() + "About Us");
-    this.title.setTitle("Market Mowers - Terms and Conditions");
-  }
-
-  ngOnInit(): void {
+    this.title.setTitle("Terms and Conditions" + this.appService.seoTitle());
   }
 
 }

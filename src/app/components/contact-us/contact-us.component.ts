@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { AppService } from 'src/app/app.service';
 
@@ -7,7 +7,7 @@ import { AppService } from 'src/app/app.service';
   templateUrl: './contact-us.component.html',
   styleUrls: ['./contact-us.component.scss']
 })
-export class ContactUsComponent implements OnInit {
+export class ContactUsComponent {
 
   constructor(private title: Title, private meta: Meta, private appService: AppService) {
     let contentText = this.appService.seoMeta().find((obj: any) => obj.name == 'description')?.content;
@@ -15,10 +15,7 @@ export class ContactUsComponent implements OnInit {
       name:'description', 
       content: contentText ? contentText + '- Contact Us': ""
     },"name='description'");
-    this.title.setTitle("Market Mowers - Contact Us");
-  }
-
-  ngOnInit(): void {
+    this.title.setTitle("Contact Us" + this.appService.seoTitle());
   }
 
 }

@@ -9,10 +9,6 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 })
 
 export class AppService {
-
-  // REST API
-  endpoint = 'http://localhost:3000';
-
   constructor(private httpClient: HttpClient) { }
 
   httpHeader = {
@@ -55,7 +51,7 @@ export class AppService {
   }
 
   seoTitle() {
-    return "Market Mowers - ";
+    return " - Market Mowers";
   }
 
 }

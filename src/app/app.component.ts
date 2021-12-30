@@ -18,7 +18,7 @@ export class AppComponent implements OnInit {
 
   constructor(private router: Router, private meta: Meta, private title: Title, private appService: AppService) {
     this.meta.addTags(this.appService.seoMeta());
-    this.title.setTitle(this.appService.seoMeta() + "Market news and analysis");
+    this.title.setTitle("Market news and analysis" + this.appService.seoTitle());
 
     // Removing Sidebar, Navbar, Footer for Documentation, Error and Auth pages
     router.events.forEach((event) => {

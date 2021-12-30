@@ -15,7 +15,7 @@ export class HomeComponent implements OnInit {
       name:'description', 
       content: contentText ? contentText : ""
     },"name='description'");
-    this.title.setTitle("Market Mowers - Market news and analysis");
+    this.title.setTitle("Market news and analysis" + this.appService.seoTitle());
   }
 
   ngOnInit(): void {
