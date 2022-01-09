@@ -10,15 +10,15 @@
 }
 
 ::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
-  background-color: #f1f1f1!important;
+  background-color: #f1f1f1 !important;
 }
 
 ::ng-deep .mat-form-field-wrapper {
-  border-radius: 50px!important;
+  border-radius: 50px !important;
 }
 
 ::ng-deep .mat-form-field-appearance-fill .mat-form-field-underline::before {
-  height: 0px!important;
+  height: 0px !important;
 }
 
 ::ng-deep .mat-option {
@@ -32,6 +32,10 @@
 }
 
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
-  padding: .5em;
+  padding: 0.5em;
 }
 
+input,
+input::-webkit-input-placeholder {
+  font-size: 14px;
+}

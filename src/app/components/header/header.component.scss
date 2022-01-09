@@ -8,3 +8,22 @@
     justify-content: space-between;
   }
 }
+
+.submenu {
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+
+  a {
+    color: #333;
+    cursor: pointer;
+    border-bottom: 2px solid #333;
+    padding: 5px 10px;
+  }
+  a:hover {
+    color: #444;
+  }
+}
