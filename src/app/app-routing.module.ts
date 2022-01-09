@@ -5,6 +5,7 @@ import { ContactUsComponent } from './components/contact-us/contact-us.component
 import { DisclaimerComponent } from './components/disclaimer/disclaimer.component';
 import { ErrorComponent } from './components/error/error.component';
 import { HomeComponent } from './components/home/home.component';
+import { MarketHourUpdateComponent } from './components/market-hour-update/market-hour-update.component';
 import { NewsComponent } from './components/news/news.component';
 import { PrivacyPolicyComponent } from './components/privacy-policy/privacy-policy.component';
 import { StockDetailComponent } from './components/stock-detail/stock-detail.component';
@@ -17,6 +18,7 @@ const routes: Routes = [
   { path: 'about-us', component: AboutUsComponent },
   { path: 'contact-us', component: ContactUsComponent },
   { path: "error/:code", component: ErrorComponent },
+  { path: 'market-hour-update', component: MarketHourUpdateComponent },
   { path: 'stock-details/:code', component: StockDetailComponent },
   { path: '', component: HomeComponent },
   { path: "**", redirectTo: "error/404", pathMatch: "full" }

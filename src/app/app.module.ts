@@ -34,6 +34,7 @@ import { StocksPickedComponent } from './components/stocks-picked/stocks-picked.
 import { StockIndexComponent } from './components/stock-index/stock-index.component';
 import { DialogFeedbackComponent, FeedbackComponent } from './components/feedback/feedback.component';
 import { ErrorComponent } from './components/error/error.component';
+import { MarketHourUpdateComponent } from './components/market-hour-update/market-hour-update.component';
 
 
 @NgModule({
@@ -55,7 +56,8 @@ import { ErrorComponent } from './components/error/error.component';
     StockIndexComponent,
     FeedbackComponent,
     DialogFeedbackComponent,
-    ErrorComponent
+    ErrorComponent,
+    MarketHourUpdateComponent
   ],
   imports: [
     BrowserModule,

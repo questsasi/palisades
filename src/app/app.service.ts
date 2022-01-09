@@ -38,6 +38,12 @@ export class AppService {
       .pipe(retry(0))
   }
 
+  marketUpdate(): Observable<any> {
+    let url = 'https://9m1lvzcpnj.execute-api.us-west-2.amazonaws.com/default/api_live_news?news_source=moneycontrol&time=12';
+    return this.httpClient.get<any>(url)
+      .pipe(retry(0))
+  }
+
   postFeedback(postData: object): Observable<any> {
     let url = 'https://a3l8azeogk.execute-api.us-west-2.amazonaws.com/test_postfeedback_api/postfeedback';
     return this.httpClient.post<any>(url, postData);
