@@ -3,3 +3,14 @@
   background-color: #fff;
   min-height: 400px;
 }
+
+.search-align {
+  float: right;
+}
+
+
+@media (max-width: 991px) {
+  .search-align {
+    float: none;
+  }
+}
