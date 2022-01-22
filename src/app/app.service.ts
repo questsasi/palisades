@@ -38,6 +38,12 @@ export class AppService {
       .pipe(retry(0))
   }
 
+  getForecast(): Observable<any> {
+    let url = 'https://7lfxmyi13m.execute-api.us-west-2.amazonaws.com/test_stock_forecast_api/';
+    return this.httpClient.get<any>(url)
+      .pipe(retry(0))
+  }
+
   marketUpdate(): Observable<any> {
     let url = 'https://9m1lvzcpnj.execute-api.us-west-2.amazonaws.com/default/api_live_news?news_source=moneycontrol&time=12';
     return this.httpClient.get<any>(url)
@@ -51,13 +57,13 @@ export class AppService {
 
   seoMeta() {
     return [
-      { name: 'description', content: 'Stock latest news headlines from multiple source and analysis in India - Market Mowers' },
-      { name: 'keywords', content: 'Market news, Market analysis, Stock news, Stock analysis, Stock Current News, Stock latest news, Market mowers, Marketmowers' }
+      { name: 'description', content: 'Stock latest news headlines from multiple source and analysis in India' },
+      { name: 'keywords', content: 'Market news, Market analysis, Stock news, Stock analysis, Stock Current News, Stock latest news, Market mowers, Marketmowers, Nifty Prediction, , Nifty Prediction of the Day' }
     ]
   }
 
   seoTitle() {
-    return " - Market Mowers";
+    return "";
   }
 
 }

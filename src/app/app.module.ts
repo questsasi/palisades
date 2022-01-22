@@ -36,6 +36,7 @@ import { DialogFeedbackComponent, FeedbackComponent } from './components/feedbac
 import { ErrorComponent } from './components/error/error.component';
 import { MarketHourUpdateComponent } from './components/market-hour-update/market-hour-update.component';
 import { HighlightTextPipe } from './util/highlight-text.pipe';
+import { ForecastComponent } from './components/forecast/forecast.component';
 
 
 @NgModule({
@@ -59,7 +60,8 @@ import { HighlightTextPipe } from './util/highlight-text.pipe';
     DialogFeedbackComponent,
     ErrorComponent,
     MarketHourUpdateComponent,
-    HighlightTextPipe
+    HighlightTextPipe,
+    ForecastComponent
   ],
   imports: [
     BrowserModule,
