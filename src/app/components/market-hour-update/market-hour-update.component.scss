@@ -8,6 +8,10 @@
   float: right;
 }
 
+.card-dashboard-pageviews:nth-child(even) {
+  background: #f1fff3;
+}
+
 
 @media (max-width: 991px) {
   .search-align {

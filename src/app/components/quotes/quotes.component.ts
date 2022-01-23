@@ -108,7 +108,7 @@ export class QuotesComponent implements OnInit {
 
   ngOnInit(): void {
     let todaysDate = new Date().getDate();
-    this.todaysQuote = this.quotes[todaysDate];
+    this.todaysQuote = this.quotes[todaysDate - 1];
   }
   
 
