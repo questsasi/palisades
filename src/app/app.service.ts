@@ -45,7 +45,7 @@ export class AppService {
   }
 
   marketUpdate(): Observable<any> {
-    let url = 'https://9m1lvzcpnj.execute-api.us-west-2.amazonaws.com/default/api_live_news?news_source=moneycontrol&time=12';
+    let url = 'https://9m1lvzcpnj.execute-api.us-west-2.amazonaws.com/default/api_live_news?time=12';
     return this.httpClient.get<any>(url)
       .pipe(retry(0))
   }
