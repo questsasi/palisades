@@ -4,7 +4,10 @@
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
-      <li class="breadcrumb-item active text-uppercase" aria-current="page">Nifty Today`s Prediction</li>
+      <li class="breadcrumb-item active text-uppercase" aria-current="page">
+        Nifty Today`s Prediction
+        <small *ngIf="forecastObj?.forecast">{{forecastObj.forecast[0].prediction_date}}</small>
+      </li>
     </ol>
   </nav>
 
@@ -19,9 +22,24 @@
     
 
     <div class="container index-wrapper">
-      <div class="center-content-wrapper">
+      
+      <div *ngFor="let obj of respIndexObj" class="center-content-wrapper">
+        <b>{{obj.label}}</b>
+        <div class="updown-wrap">
+          {{obj.index_val  | number}}
+        </div>
+        <div [ngClass]="{'red': obj.change_percent < 0, 'green': obj.change_percent >= 0}" class="center-content">
+          <i class="fa fa-2x mr-2" arial-hidden="true"
+            [ngClass]="{'fa-arrow-down red': obj.change_percent < 0, 'fa-arrow-up green': obj.change_percent >= 0}"></i>
+            
+          {{obj.abs_change}}
+          ({{obj.change_percent.toFixed(2)}}%)
+        </div>
+      </div>
+
+      <div class="center-content-wrapper" style="background-color: #dae7ff !important;">
         <div class="text-uppercase">
-          Nifty Model 1
+          Nifty 50 Prediction 1
         </div>
         <div class="updown-wrap">
           <i class="fas fa-arrow-up mr-2"></i>
@@ -34,9 +52,9 @@
           <span class="text-secondary pl-2" style="font-size:12px">Low</span>
         </div>
       </div>
-      <div class="center-content-wrapper">
+      <div class="center-content-wrapper"  style="background-color: #dae7ff !important;">
         <div class="text-uppercase">
-          Nifty Model 2
+          Nifty 50 Prediction 2
         </div>
         <div class="updown-wrap">
           <i class="fas fa-arrow-up mr-2"></i>
@@ -50,6 +68,7 @@
         </div>
       </div>
     </div>
+    
 
 
     <div class="card card-dashboard-pageviews">
