@@ -55,6 +55,11 @@ export class AppService {
     return this.httpClient.post<any>(url, postData);
   }
 
+  getStockSimulation() {
+    let url = 'https://4ip11w26ni.execute-api.us-west-2.amazonaws.com/Test_stock_simulation_api/';
+    return this.httpClient.get<any>(url);
+  }
+
   seoMeta() {
     return [
       { name: 'description', content: 'Stock latest news headlines from multiple source and analysis in India' },

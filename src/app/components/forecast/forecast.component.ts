@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import * as moment from 'moment';
 import { AppService } from 'src/app/app.service';
 import { MarketInterface } from '../stock-index/stock-index.component';
 
@@ -12,6 +13,12 @@ export class ForecastComponent implements OnInit {
 
   respStatus: String;
   forecastObj: any = [];
+  highValMin: Number;
+  highValMax: Number;
+  lowValMin: Number;
+  lowValMax: Number;
+  stockSimul: any;
+  simulDate: String;
   respIndexStatus: String = 'loading';
   interValTag: ReturnType<typeof setTimeout>;
   respIndexObj: any = [];
@@ -25,14 +32,8 @@ export class ForecastComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.respStatus = 'loading';
-    this.appService.getForecast().subscribe((res: any) => {
-      this.forecastObj = res;
-      this.respStatus = 'success';
-    }, (err: any) => {
-      this.respStatus = 'error';
-    });
-
+    this.forecast();
+    this.getStockSimulation();
 
     // Index
     this.respIndexStatus = 'loading';
@@ -40,12 +41,34 @@ export class ForecastComponent implements OnInit {
     this.interValTag = setInterval(() => {
       this.getIndex();
     }, 600 * 1000);
+
+
   }
 
-  onGetVal(model: String, type: String) {
-    return this.forecastObj.forecast.find((obj: any) => {
-      return obj.model_name == model && obj.price_type == type
-    }).pred_value;
+  forecast() {
+    this.respStatus = 'loading';
+    this.appService.getForecast().subscribe((res: any) => {
+      this.forecastObj = res;
+      let sortedVal = res.forecast.sort((a:any, b:any) => { return a.pred_value - b.pred_value });
+      this.highValMin = sortedVal.filter((obj:any) => obj.price_type == "HIGH")[0].pred_value;
+      this.highValMax = sortedVal.filter((obj:any) => obj.price_type == "HIGH")[1].pred_value;
+      this.lowValMin = sortedVal.filter((obj:any) => obj.price_type == "LOW")[0].pred_value;
+      this.lowValMax = sortedVal.filter((obj:any) => obj.price_type == "LOW")[1].pred_value;
+
+      this.respStatus = 'success';
+    }, (err: any) => {
+      this.respStatus = 'error';
+    });
+  }
+
+  getStockSimulation() {
+    this.appService.getStockSimulation().subscribe((res: any) => {
+      this.stockSimul = res?.simulation['NIFTY 50'];
+      let rawDate = res?.simulation['NIFTY 50']?.recent_data[0].expiry_date;
+      this.simulDate = moment(rawDate).format('YYYY-MM-DD');
+
+    }, (err: any) => {
+    });
   }
 
   getIndex() {
